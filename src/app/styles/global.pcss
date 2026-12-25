@@ -1,0 +1,69 @@
+html {
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#top {
+  --bg: #090b15;
+  --text: #f6f6ff;
+  --muted: #aaaec4;
+  --accent: #958aff;
+  --line: #8389ad38;
+
+  background: radial-gradient(ellipse 45% 440px at 76% 340px, #6254fc25, transparent), var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+
+  &.light {
+    --bg: #f8f9ff;
+    --text: #151630;
+    --muted: #545770;
+    --accent: #6354dc;
+  }
+}
+
+header,
+main {
+  width: min(88%, 1200px);
+  margin: auto;
+}
+
+button,
+a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+.up {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #867aff;
+  }
+}
+
+.up {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+}
