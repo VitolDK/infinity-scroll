@@ -26,3 +26,12 @@ for (const columns of [1, 3]) {
     }
   })
 }
+
+test('При достижении порога подгрузки добавляется ровно одна порция', () => {
+  const before = feedWindow(6, 1, 200, -600, 400)
+  const after = feedWindow(6, 1, 200, -601, 400)
+
+  assert.equal(before.count, 6)
+  assert.equal(after.count, 12)
+  assert.equal(feedWindow(after.count, 1, 200, 0, 400).count, 12)
+})
