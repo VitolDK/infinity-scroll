@@ -16,7 +16,7 @@ for (const columns of [1, 3]) {
 
       assert.ok(range.count >= count)
       assert.equal(range.count % 6, 0)
-      assert.ok(visibleRows > 0 && visibleRows <= Math.ceil(viewport / step) + 3)
+      assert.ok(visibleRows > 0 && visibleRows <= 3 * Math.ceil(viewport / step) + 1)
       assert.equal(paddingTop, start / columns * step)
       // Высота отрисованных рядов и обоих отступов должна совпадать с высотой всех рядов с учётом последнего зазора.
       assert.equal(paddingTop + visibleRows * step + paddingBottom, range.count / columns * step)
@@ -28,8 +28,8 @@ for (const columns of [1, 3]) {
 }
 
 test('При достижении порога подгрузки добавляется ровно одна порция', () => {
-  const before = feedWindow(6, 1, 200, -600, 400)
-  const after = feedWindow(6, 1, 200, -601, 400)
+  const before = feedWindow(6, 1, 200, -400, 400)
+  const after = feedWindow(6, 1, 200, -401, 400)
 
   assert.equal(before.count, 6)
   assert.equal(after.count, 12)

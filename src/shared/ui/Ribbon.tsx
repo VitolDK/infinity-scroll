@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
 interface RibbonProps {
   index?: number
@@ -7,7 +7,7 @@ interface RibbonProps {
 export default function Ribbon({ index = 0 }: RibbonProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = canvas.current?.getContext('2d')
     const { sin, cos, PI } = Math
 
@@ -15,13 +15,17 @@ export default function Ribbon({ index = 0 }: RibbonProps) {
       return
     }
 
-    ctx.clearRect(0, 0, 1200, 800)
+    // Для плавных волн достаточно 120 отрезков вместо 720 на каждую линию.
+    const stride = index ? 6 : 1
+    const scale = index ? 0.5 : 1
+
+    ctx.clearRect(0, 0, 1200 * scale, 800 * scale)
     // Каждая линия сдвинута по фазе относительно соседней. Вместе они образуют ленту.
     for (let line = 0; line < 84; line++) {
       const a = line * PI / 42
 
       ctx.beginPath()
-      for (let i = 0; i <= 720; i++) {
+      for (let i = 0; i <= 720; i += stride) {
         const t = i * PI / 360
         const twist = a + 3 * t
         // Нулевой индекс рисует знак бесконечности, остальные задают форму волн в карточках.
@@ -31,9 +35,9 @@ export default function Ribbon({ index = 0 }: RibbonProps) {
             + 90 * cos(2 * t + a / 2) + 90 * sin(a)
           : 400 + 201 * sin(2 * t) + 86 * sin(twist) - (x - 600) * .19
 
-        ctx.lineTo(x, y)
+        ctx.lineTo(x * scale, y * scale)
       }
-      const color = ctx.createLinearGradient(0, 0, 1200, 600)
+      const color = ctx.createLinearGradient(0, 0, 1200 * scale, 600 * scale)
       // Цвет зависит только от номера карточки и сохраняется при повторном создании canvas.
       const hue = index ? (index * 83 + 120) % 360 : 178
 
@@ -46,5 +50,5 @@ export default function Ribbon({ index = 0 }: RibbonProps) {
     }
   }, [index])
 
-  return <canvas aria-hidden="true" ref={canvas} width="1200" height="800" />
+  return <canvas aria-hidden="true" ref={canvas} width={index ? 600 : 1200} height={index ? 400 : 800} />
 }

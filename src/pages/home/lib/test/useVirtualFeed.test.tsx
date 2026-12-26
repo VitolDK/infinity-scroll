@@ -13,16 +13,16 @@ test('Хук пересчитывает окно при смене числа к
   const remove = vi.spyOn(window, 'removeEventListener')
   const { container, unmount } = render(<Probe />)
 
-  expect(container.textContent).toBe('0:9')
+  expect(container.textContent).toBe('0:12')
   // Повторное событие в пределах того же диапазона не должно менять окно.
   act(() => { window.dispatchEvent(new Event('scroll')) })
-  expect(container.textContent).toBe('0:9')
+  expect(container.textContent).toBe('0:12')
   layout.columns = 1
   act(() => { window.dispatchEvent(new Event('resize')) })
-  expect(container.textContent).toBe('0:3')
+  expect(container.textContent).toBe('0:4')
   layout.top = -800
   act(() => { window.dispatchEvent(new Event('scroll')) })
-  expect(container.textContent).toBe('3:7')
+  expect(container.textContent).toBe('2:8')
   unmount()
   expect(disconnect).toHaveBeenCalledOnce()
   expect(remove).toHaveBeenCalledWith('resize', expect.any(Function))

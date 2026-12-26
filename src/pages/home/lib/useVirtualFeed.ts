@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { feedWindow } from './feedWindow'
 
 export function useVirtualFeed() {
@@ -44,18 +45,21 @@ export function useVirtualFeed() {
     }
 
     // Размер сетки может измениться и без изменения размера окна.
+    // При скачке за пределы запаса React должен заменить ряды до следующего кадра.
+    const onScroll = () => flushSync(update)
+
     const observer = new ResizeObserver(measure)
 
     measure()
     observer.observe(element)
     window.addEventListener('resize', measure)
     // При прокрутке меняется положение сетки, а размеры рядов уже известны.
-    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
       observer.disconnect()
       window.removeEventListener('resize', measure)
-      window.removeEventListener('scroll', update)
+      window.removeEventListener('scroll', onScroll)
     }
   }, [])
 
